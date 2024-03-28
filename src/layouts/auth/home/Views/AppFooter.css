@@ -14,8 +14,8 @@
         -ms-flex-align: center;
             align-items: center;
     width: 100%;
-    margin-top: 120px;
-    padding-top: 40px;
+    margin-top: 60px;
+    padding-top: 10px;
     color: #F4F8FF;
     overflow: hidden;
 }
@@ -73,7 +73,7 @@
 
 .sec4slogo img {
     background-color: transparent;
-    margin: 10px;
+    margin: 1px;
 }
 
 .sec4slogo,
@@ -96,6 +96,7 @@
 }
 
 .sec4Contactus h4 {
+    font-weight: 200;
     background-color: transparent;
 }
 
@@ -110,11 +111,11 @@
 }
 
 .sec4QuickLinks h4 {
+    font-weight: 200;
     background-color: transparent;
 }
 
 .sec4Contactus {
-
     line-height: 30px;
 }
 
@@ -123,13 +124,13 @@
 }
 
 .sec4Contactus h2 {
-
+    font-weight: 300;
     margin-bottom: 10px;
     background-color: transparent;
 }
 
 .sec4QuickLinks h2 {
-
+    font-weight: 300;
     margin-bottom: 10px;
     background-color: transparent;
 }
@@ -138,10 +139,11 @@
 
 .sec4Second {
     background-color: #071434;
-    padding: 30px 150px;
+    padding: 10px 150px;
     display: -webkit-box;
     display: -ms-flexbox;
     display: flex;
+    flex-direction: column;
     -webkit-box-pack: justify;
         -ms-flex-pack: justify;
             justify-content: space-between;
@@ -149,6 +151,7 @@
         -ms-flex-align: center;
             align-items: center;
     width: 100vw;
+    margin-bottom: 10px;
 }
 
 .line {
@@ -158,6 +161,8 @@
 .sec4footerpart1 h3 {
     background-color: #071434;
     font-size: medium;
+    
+    font-weight: 200;
     line-height: 35px;
 }
 
@@ -165,6 +170,7 @@
     background-color: #071434;
     background: transparent;
     font-size: medium;
+    font-weight: 200;
     line-height: 35px;
 }
 

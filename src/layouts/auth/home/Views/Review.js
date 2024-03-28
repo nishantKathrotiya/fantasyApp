@@ -7,36 +7,33 @@ const Review = () => {
         <figcaption>
           <blockquote>
             <p>
-              If you do the job badly enough, sometimes you don't get asked to
-              do it again.
+            Amazing app for local cricket tournaments, live scores, and fantasy leagues. Highly recommended for cricket enthusiasts
             </p>
           </blockquote>
-          <h3>Wisteria Ravenclaw</h3>
-          <h4>Google Inc.</h4>
+          <h3>Charles Leclerk</h3>
+          <h4>Ferrari</h4>
         </figcaption>
       </figure>
       <figure class="snip1533">
         <figcaption>
           <blockquote>
             <p>
-              I'm killing time while I wait for life to shower me with meaning
-              and happiness.
+            Innovative concept, smooth interface, and accurate live scores. Perfect for organizing local cricket tournaments. Impressive app overall.
             </p>
           </blockquote>
-          <h3>Ursula Gurnmeister</h3>
-          <h4>Facebook</h4>
+          <h3>Lewis Hamilton</h3>
+          <h4>Mercedes</h4>
         </figcaption>
       </figure>
       <figure class="snip1533">
         <figcaption>
           <blockquote>
             <p>
-              The only skills I have the patience to learn are those that have
-              no real application in life.{" "}
+            Fantasy cricket meets local tournaments seamlessly. Live scores add excitement. A must-have for cricket lovers. Great job to the developers!
             </p>
           </blockquote>
-          <h3>Ingredia Nutrisha</h3>
-          <h4>Twitter</h4>
+          <h3>Max Vestrappen</h3>
+          <h4>Redbull</h4>
         </figcaption>
       </figure>
     </div>
