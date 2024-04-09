@@ -4,7 +4,6 @@ import AppFooter from './Views/AppFooter';
 import Review from './Views/Review';
 import Cards from './Views/Cards';
 import Test from './Views/test';
-import ProductHero from './Views/ProductHero';
 import ScrollReveal from 'scrollreveal';
 
 import './Home.css';
@@ -21,7 +20,7 @@ function Home() {
       sr.reveal(reviewParentRef.current, { delay: 200, origin: 'right', distance: '50px', easing: 'ease-in-out' });
     }
     sr.reveal('.atHomeSeprator', { delay: 200, origin: 'left', distance: '50px', easing: 'ease-in-out' });
-    sr.reveal('.productSmokingHero', { delay: 200, origin: 'right', distance: '50px', easing: 'ease-in-out' });
+    sr.reveal('.productSmokingHero', { delay: 200, origin: 'bottom', distance: '50px', easing: 'ease-in-out' });
     sr.reveal('.appFooter', { delay: 200, origin: 'top', distance: '50px', easing: 'ease-in-out' });
 
     if (cardsRef.current) {
