@@ -20,7 +20,6 @@ const Out = ({setView}) => {
   const runOutHandler = ()=>{
     setView(6)
   }
-
   const lbwHandler = ()=>{
     setView(6)
   }
@@ -40,7 +39,7 @@ const cars=[
   },
   {
     type:"STUMPED",
-    fun:stumpedHandler,
+    fun:bowledHandler,
   },
   {
     type:"RUN OUT",

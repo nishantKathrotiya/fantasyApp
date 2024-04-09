@@ -168,7 +168,7 @@ export function findMyTeamDisptach(tournamentID) {
   };
 }
 
-export async function registerMatch(teamAID , teamBID,teamAName,teamBName,noOfOvers, oversPerBowler, city,ground,date,time,tournamentID){
+export async function registerMatch(teamAID , teamBID,teamAName,teamBName,noOfOvers, oversPerBowler, city,ground,date,time,tournamentID , navigate){
   try{
     
     const response = await apiConnector(
@@ -183,7 +183,8 @@ export async function registerMatch(teamAID , teamBID,teamAName,teamBName,noOfOv
     }
 
     if (response.data.success) {
-      toast.success("Match Registred")
+      toast.success("Match Registred");
+      navigate(-2)
     }
   }catch(error){
     toast.error("Match Not Created")
@@ -292,3 +293,49 @@ export  function findMyMatch(matchID ) {
     dispatch(setLoadingAtMatch(false))
   };
 } 
+
+export  async function deleateMyTournament(id ) {
+
+    const toastId = toast.loading("Loading");
+    try {
+      const response = await apiConnector(
+        "DELETE",
+        `http://localhost:4000/admin/tournament/delete/tournament`,
+        { id }
+      );
+      if (!response.data.success) {
+        throw new Error(response.data.msg);
+      }
+      if (response.data.success) {
+        toast.success("Deleted");
+      }
+    } catch (error) {
+      console.log(error);
+      toast.error(error.message);
+    }
+    toast.dismiss(toastId);
+  };
+
+
+  
+export  async function deleteMyTeam(id) {
+
+  const toastId = toast.loading("Loading");
+  try {
+    const response = await apiConnector(
+      "DELETE",
+      `http://localhost:4000/admin/tournament/delete/team`,
+      { id }
+    );
+    if (!response.data.success) {
+      throw new Error(response.data.msg);
+    }
+    if (response.data.success) {
+      toast.success("Deleted");
+    }
+  } catch (error) {
+    console.log(error);
+    toast.error(error.message);
+  }
+  toast.dismiss(toastId);
+};

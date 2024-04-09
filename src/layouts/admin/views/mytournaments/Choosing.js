@@ -5,7 +5,7 @@ import Selectbat from "./Selectbat";
 import "./Choosing.css";
 import { findScore, setIntialPLayer } from "../../../../services/operation/score";
 
-const Choosing = ({ match }) => {
+const Choosing = ({ match  }) => {
   console.log(match)
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -20,7 +20,7 @@ const Choosing = ({ match }) => {
 
   useEffect(() => {
     dispatch(
-      findScore(
+      findScore(  
         match.scoreID,
         match,
         setLoading,
@@ -30,11 +30,12 @@ const Choosing = ({ match }) => {
     );
   }, []);
 
-  const setPlayerHandle = ()=>{
+  const  setPlayerHandle = ()=>{
     console.log("Striker"  ,striker)
     console.log("Non Striker"  ,nonStriker)
     console.log("bowler"  ,bowler)
     dispatch(setIntialPLayer(match._id , score._id , striker, nonStriker,bowler , navigate))
+    // setView2(0)
   }
 
   return (
@@ -59,7 +60,11 @@ const Choosing = ({ match }) => {
                         {!striker ? (
                           <>Select Striker</>
                         ) : (
-                          <>{battingPlayer[striker].playerName}</>
+                          <>
+                            {
+                               battingPlayer[striker].playerName
+                            }
+                          </>
                         )}
                       </div>
                       <div
@@ -69,7 +74,11 @@ const Choosing = ({ match }) => {
                         {!nonStriker ? (
                           <>Select Non Striker</>
                         ) : (
-                          <>{battingPlayer[nonStriker].playerName}</>
+                           <>
+                            {
+                                battingPlayer[nonStriker].playerName
+                            }
+                           </>
                         )}
                       </div>
                     </div>
@@ -83,7 +92,11 @@ const Choosing = ({ match }) => {
                         {!bowler ? (
                           <>Select Bowler</>
                         ) : (
-                          <>{bowlingPlayer[bowler].playerName}</>
+                          <>
+                            {
+                               bowlingPlayer[bowler].playerName
+                            }
+                          </>
                         )}
                       </div>
                     </div>
