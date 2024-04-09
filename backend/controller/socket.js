@@ -1,5 +1,6 @@
 const socketIo = require("socket.io");
 const scoreModel = require("../model/score");
+const matchModel = require("../model/match")
 
 const setupSocketLogic = (io) => {
   io.on("connection", (socket) => {
@@ -42,7 +43,7 @@ const setupSocketLogic = (io) => {
             $inc: {
               currentRun: 1,
               currentBall: 1,
-              [`${score.currentInning}.${score.currentBattingTeam.teamID}.scored`]: 1,
+              [`${score.currentInning}.scored`]: 1,
               [`${score.currentBattingTeam.teamID}.${score.currentStrikerID}.totalBallPlayed`]: 1,
               [`${score.currentBattingTeam.teamID}.${score.currentStrikerID}.totalRun`]: 1,
               [`${score.currentBowlingTeam.teamID}.${score.currentBowlerID}.totalRunGiven`]: 1,
@@ -54,7 +55,7 @@ const setupSocketLogic = (io) => {
             },
             $push:{
               "over":{
-                  runScored:0,
+                  runScored:1,
                   ballType:"normal"
               }
             },
@@ -98,7 +99,7 @@ const setupSocketLogic = (io) => {
             $push: {
               over: {
                 runScored: 0,
-                ballType: 0,
+                ballType: "normal",
               },
             },
           },
@@ -137,7 +138,7 @@ const setupSocketLogic = (io) => {
             $inc: {
               currentBall: 1,
               currentRun: 2,
-              [`${score.currentInning}.${score.currentBattingTeam.teamID}.scored`]: 2,
+              [`${score.currentInning}.scored`]: 2,
               [`${score.currentBattingTeam.teamID}.${score.currentStrikerID}.totalBallPlayed`]: 1,
               [`${score.currentBattingTeam.teamID}.${score.currentStrikerID}.totalRun`]: 2,
               [`${score.currentBowlingTeam.teamID}.${score.currentBowlerID}.totalRunGiven`]: 2,
@@ -145,7 +146,7 @@ const setupSocketLogic = (io) => {
             },
             $push:{
               "over":{
-                  runScored:0,
+                  runScored:2,
                   ballType:"normal"
               }
             },
@@ -187,7 +188,7 @@ const setupSocketLogic = (io) => {
             $inc: {
               currentRun: 3,
               currentBall: 1,
-              [`${score.currentInning}.${score.currentBattingTeam.teamID}.scored`]: 3,
+              [`${score.currentInning}.scored`]: 3,
               [`${score.currentBattingTeam.teamID}.${score.currentStrikerID}.totalBallPlayed`]: 1,
               [`${score.currentBattingTeam.teamID}.${score.currentStrikerID}.totalRun`]: 3,
               [`${score.currentBowlingTeam.teamID}.${score.currentBowlerID}.totalRunGiven`]: 3,
@@ -199,7 +200,7 @@ const setupSocketLogic = (io) => {
             },
             $push:{
               "over":{
-                  runScored:0,
+                  runScored:3,
                   ballType:"normal"
               }
             },
@@ -232,7 +233,7 @@ const setupSocketLogic = (io) => {
             $inc: {
               currentBall: 1,
               currentRun: 4,
-              [`${score.currentInning}.${score.currentBattingTeam.teamID}.scored`]: 4,
+              [`${score.currentInning}.scored`]: 4,
               [`${score.currentBattingTeam.teamID}.${score.currentStrikerID}.totalBallPlayed`]: 1,
               [`${score.currentBattingTeam.teamID}.${score.currentStrikerID}.totalRun`]: 4,
               [`${score.currentBowlingTeam.teamID}.${score.currentBowlerID}.totalRunGiven`]: 4,
@@ -240,7 +241,7 @@ const setupSocketLogic = (io) => {
             },
             $push:{
               "over":{
-                  runScored:0,
+                  runScored:4,
                   ballType:"normal"
               }
             },
@@ -273,7 +274,7 @@ const setupSocketLogic = (io) => {
             $inc: {
               currentBall: 1,
               currentRun: 6,
-              [`${score.currentInning}.${score.currentBattingTeam.teamID}.scored`]: 6,
+              [`${score.currentInning}.scored`]: 6,
               [`${score.currentBattingTeam.teamID}.${score.currentStrikerID}.totalBallPlayed`]: 1,
               [`${score.currentBattingTeam.teamID}.${score.currentStrikerID}.total6`]: 1,
               [`${score.currentBattingTeam.teamID}.${score.currentStrikerID}.totalRun`]: 6,
@@ -282,7 +283,7 @@ const setupSocketLogic = (io) => {
             },
             $push:{
               "over":{
-                  runScored:0,
+                  runScored:6,
                   ballType:"normal"
               }
             },  
@@ -304,7 +305,6 @@ const setupSocketLogic = (io) => {
     //Chnage Over
 
     socket.on("changeOver", async (data) => {
-      console.log("RunUpdated");
       const { currentStrikerID, currentNonStrikerID, currentBowlerID } = data.score;
       try {
         let updatedMatch;
@@ -347,7 +347,7 @@ const setupSocketLogic = (io) => {
           {
             $inc: {
               currentRun: 1,
-              [`${score.currentInning}.${score.currentBattingTeam.teamID}.scored`]: 1,
+              [`${score.currentInning}.scored`]: 1,
               [`${score.currentBowlingTeam.teamID}.${score.currentBowlerID}.totalRunGiven`]: 1,
               [`${score.currentBowlingTeam.teamID}.${score.currentBowlerID}.totalBallThrown`]: 1,
             },
@@ -365,7 +365,7 @@ const setupSocketLogic = (io) => {
         console.log(updatedMatch);
 
       }catch(err){
-        console.log(error);
+        console.log(err);
         io.to(data.score._id).emit(data.score);
       }
     })
@@ -380,7 +380,7 @@ const setupSocketLogic = (io) => {
           {
             $inc: {
               currentRun: data.run,
-              [`${data.score.currentInning}.${data.score.currentBattingTeam.teamID}.scored`]: data.run,
+              [`${data.score.currentInning}.scored`]: data.run,
               [`${data.score.currentBowlingTeam.teamID}.${data.score.currentBowlerID}.totalRunGiven`]: data.run,
               [`${data.score.currentBowlingTeam.teamID}.${data.score.currentBowlerID}.totalBallThrown`]: 1,
             },
@@ -416,7 +416,7 @@ const setupSocketLogic = (io) => {
           {
             $inc: {
               currentRun: -lastEntry.runScored,
-              [`${score.currentInning}.${score.currentBattingTeam.teamID}.scored`]: -lastEntry.runScored,
+              [`${score.currentInning}.scored`]: -lastEntry.runScored,
               [`${score.currentBowlingTeam.teamID}.${score.currentBowlerID}.totalRunGiven`]: -lastEntry.runScored,
               [`${score.currentBowlingTeam.teamID}.${score.currentBowlerID}.totalBallThrown`]: -1,
             },
@@ -439,7 +439,7 @@ const setupSocketLogic = (io) => {
             {
               $inc: {
                 currentRun: -1,
-                [`${score.currentInning}.${score.currentBattingTeam.teamID}.scored`]: -1,
+                [`${score.currentInning}..scored`]: -1,
                 [`${score.currentBowlingTeam.teamID}.${score.currentBowlerID}.totalRunGiven`]: -1,
                 [`${score.currentBowlingTeam.teamID}.${score.currentBowlerID}.totalBallThrown`]: -1,
               },
@@ -497,7 +497,7 @@ const setupSocketLogic = (io) => {
               $inc: {
                 currentRun: data.run,
                 currentBall:1,
-                [`${data.score.currentInning}.${data.score.currentBattingTeam.teamID}.scored`]: data.run,
+                [`${data.score.currentInning}.scored`]: data.run,
                 [`${data.score.currentBowlingTeam.teamID}.${data.score.currentBowlerID}.totalBallThrown`]: 1,
               },
               $push:{
@@ -520,7 +520,7 @@ const setupSocketLogic = (io) => {
               $inc: {
                 currentRun: data.run,
                 currentBall:1,
-                [`${data.score.currentInning}.${data.score.currentBattingTeam.teamID}.scored`]: data.run,
+                [`${data.score.currentInning}.scored`]: data.run,
                 [`${data.score.currentBowlingTeam.teamID}.${data.score.currentBowlerID}.totalBallThrown`]: 1,
               },
               $push:{
@@ -599,6 +599,47 @@ const setupSocketLogic = (io) => {
 
       }
     })
+
+
+    socket.on("endHalf",async (score)=>{
+      try{
+        const stage1 = await scoreModel.findByIdAndUpdate(
+          score._id,
+          {
+            $set:{
+              currentRun:0,
+              currentBall:0,
+              currentOver:0,
+              currentWicket:0,
+              currentInning:"inning2",
+              currentBattingTeam:score.currentBowlingTeam,
+              currentBowlingTeam:score.currentBattingTeam,
+              currentStrikerID:null,
+              currentBallID:null,
+              currentNonStrikerID:null,
+            }
+          },
+          { new: true }
+        );
+
+        const stage2 = await matchModel.findByIdAndUpdate(score.matchID,{
+          $set:{
+            stage:2,
+          },
+        },
+        {new:true}
+      )
+
+        io.to(score._id).emit("inningComplted", {stage1 ,stage2});
+
+
+      }catch(err){
+        console.log(err);
+        io.to(score._id).emit(score);
+
+      }
+    })
+
 
 
     // Handle user joining room

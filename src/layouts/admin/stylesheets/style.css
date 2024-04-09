@@ -260,3 +260,13 @@ button {
 .Btn:active {
   transform: translate(2px ,2px);
 }
+.backbtn{
+height:3rem;
+width: 3rem;
+}
+.backContainer{
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  gap: 25px;
+}

@@ -25,11 +25,6 @@ const Matchform = () => {
     setFormData({ ...formData, [name]: value });
   };
 
-  const handleBackClick = () => {
-    navigate(-1);
-  };
-
-
   const onSubmit = (e) => {
     e.preventDefault();
   
@@ -52,7 +47,7 @@ const Matchform = () => {
       const serializedTime = selectedDateTimeIST.toISOString().split("T")[1].split(".")[0];
   
       console.log(teamA._id, teamB._id, teamA.teamName, teamB.teamName, noOfOvers, oversPerBowler, city, ground, serializedDate, serializedTime, tournamentID);
-      registerMatch(teamA._id, teamB._id, teamA.teamName, teamB.teamName, noOfOvers, oversPerBowler, city, ground, serializedDate, serializedTime, tournamentID);
+      registerMatch(teamA._id, teamB._id, teamA.teamName, teamB.teamName, noOfOvers, oversPerBowler, city, ground, serializedDate, serializedTime, tournamentID , navigate);
     }
   };
 
@@ -140,7 +135,7 @@ const Matchform = () => {
 
         <div className="button-container">
           <NavLink to={"/admin/mytournaments/Choose"}>
-            <button className="back" type="button" onClick={handleBackClick}>
+            <button className="back" type="button" onClick={()=>navigate(-1)}>
               Back
             </button>
           </NavLink>

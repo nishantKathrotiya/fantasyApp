@@ -142,3 +142,14 @@
   }
 
  
+
+  .slection-test2{
+    width: 100% !important;
+  }
+  .slection-test{
+    display: flex;
+    width: 100% !important;
+  }
+  .subBtnFullWidth{
+    width: 100% !important;
+  }

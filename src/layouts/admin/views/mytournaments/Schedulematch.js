@@ -17,6 +17,7 @@ const Schedulematch = () => {
     getMyMatches(tournamentID , setLoading , setData);
     console.log(data)
     dispatch(setScore(null))
+    dispatch(setMatch(null));
 
   },[tournamentID])
 

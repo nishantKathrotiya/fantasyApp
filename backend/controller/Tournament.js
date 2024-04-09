@@ -77,5 +77,35 @@ const getAllTournament = async (req, res) => {
     });
   }
 };
+const deleteTournaments = async (req,res)=>{
+  try {
+    const {id} = req.body;
+    const data = await addTournamentMode.findOne({_id:id});
+   if(!data){
+    return  res.json({
+      success: false,
+      msg:"Tournament Not Found"
+    });
+   }
 
-module.exports = { addTournament  , getAllTournament , getTournamentForUser};
+   if(!data.teams.length == 0){
+    console.log(data.teams)
+    return res.json({
+      success: false,
+      msg:"Can't Delete Tournament Wich Has Teams",
+    });
+  }
+    const allTournament = await addTournamentMode.deleteOne({_id:id});
+    return res.json({
+      success: true,
+      msg:"Tournament Deleated",
+    });
+  } catch (error) {
+    console.log(error)
+    return  res.json({
+      success: false,
+      msg:"Something Went Wrong"
+    });
+  }
+}
+module.exports = { addTournament  , getAllTournament , getTournamentForUser , deleteTournaments};

@@ -10,11 +10,12 @@ import Selectbat from "./Selectbat";
 import Noball from "./Noball";
 import Out from "./Out";
 import Caught from "./Caught";
+import Choosing from "./Choosing";
 import Selectbatsman from "./Selectbatsman";
 import Strike from "./Strike";
 import { MdOutlineSportsCricket, MdSportsCricket, MdWidthWide } from "react-icons/md";
 import { findScore } from "../../../../services/operation/score";
-import { setScore } from "../../../../slices/matchScore";
+import { setMatch, setScore } from "../../../../slices/matchScore";
 import "./Score.css";
 import Selectbowl from "./Selectbowl";
 
@@ -38,13 +39,22 @@ const Score = ({ match }) => {
     setSocket(newSocket);
 
     newSocket.emit("joinRoom", match.scoreID);
-    newSocket.on("6ballCompleate", () => {
-      setView(1);
+    newSocket.on("6ballCompleate", (updatedMatch) => {
+      if(match.noOfOvers <= updatedMatch.currentOver +1){
+         toast.warning("All Overs Completed")
+      }else{
+        setView(1);
+      }
     });
 
     newSocket.on("scoreUpdated", (updatedMatch) => {
       dispatch(setScore(updatedMatch));
     });
+    newSocket.on("inningComplted",(updatedMatch)=>{
+      dispatch(setScore(updatedMatch.stage1));
+      dispatch(setMatch(updatedMatch.stage2));
+      console.log(updatedMatch)
+    })
 
     toast.success("Connected");
   };
@@ -164,6 +174,19 @@ const Score = ({ match }) => {
     socket.emit("caughtOut",({score:score , newPlayer:playerID}))
   }
 
+
+  const handleFirstHalf = ()=>{
+    let totalPlayerLength = Object.keys(score[score.currentBattingTeam.teamID]).length;
+    if(score.currentWicket === totalPlayerLength-1 || match.noOfOvers===score.currentOver+1){
+      socket.emit("endHalf",(score));
+    }else{
+      return toast.warning("Wait For Complet Over or All player Got Out")
+    }
+  }
+  const halfHandler = ()=>{
+    socket.emit("endHalf",(score));
+  }
+
   const noBallPopUpHandler = ()=>{
     if(score.currentBall>=6){
       return toast.warning("Change Over")
@@ -202,9 +225,12 @@ const Score = ({ match }) => {
       score.currentBall >= 6 &&
       score.currentOver >= 0 &&
       view === 0 &&
-      score.over.length >= 6
+      score.over.length >= 6 &&
+      !(score.currentOver+1 <= match.noOfOvers)
     ) {
       setView(1);
+    }else if(score.currentOver + 1 <= match.noOfOvers){
+      toast.warning("All Overs Complted")
     } else {
       toast.warning("Wait For Over to Complete");
     }
@@ -297,45 +323,21 @@ const Score = ({ match }) => {
                         </div>
                         <div className="main_18">
                           <div className="main_18_inner">
-                            <div className="round">
+                            {/* <div className="round">
                               1 <div>nb</div>
-                            </div>
-                            <div className="round">
-                              2 <div></div>
-                            </div>
-                            <div className="round">
-                              4 <div>NB</div>
-                            </div>
-                            <div className="round">
-                              5 <div></div>
-                            </div>
-                            <div className="round">
-                              6 <div>NB</div>
-                            </div>
-                            <div className="round">
-                              7 <div></div>
-                            </div>
-                            <div className="round">
-                              7 <div></div>
-                            </div>
-                            <div className="round">
-                              7 <div></div>
-                            </div>
-                            <div className="round">
-                              7 <div></div>
-                            </div>
-                            <div className="round">
-                              7 <div></div>
-                            </div>
-                            <div className="round">
-                              7 <div></div>
-                            </div>
-                            <div className="round">
-                              7 <div></div>
-                            </div>
-                            <div className="round">
-                              7 <div></div>
-                            </div>
+                            </div> */}
+
+                            {score.over.length === 0 ? (
+                              <>Wait For Ball</>
+                            ) : (
+                              <>
+                                {score.over.map((data) => (
+                                  <div className="round">
+                                    {data.runScored} 
+                                  </div>
+                                ))}
+                              </>
+                            )}
                           </div>
                         </div>
                       </div>
@@ -368,9 +370,7 @@ const Score = ({ match }) => {
                           className="score1button_18"
                           onClick={outPopUpHandler}
                         >
-                          <NavLink to="/admin/mytournaments/Out">
                             <button className="scorebutton_18">OUT</button>
-                          </NavLink>
                         </div>
                         <div className="score1button_18" onClick={wide}>
                           <button className="scorebutton_18">WD</button>
@@ -398,7 +398,7 @@ const Score = ({ match }) => {
                   </div>
                   <div className="atScoreBtnContainer">
                     <button onClick={handelOver}>End Over</button>
-                    <button>End this Half</button>
+                    <button onClick={handleFirstHalf}>End this Half</button>
                   </div>
                 </div>
               )}
@@ -447,22 +447,25 @@ const Score = ({ match }) => {
 
               {view === 6 && (
                 <Selectbatsman
-                score={score}
+                  score={score}
                   setView={setView}
                   battingPlayer={battingPlayer}
                   setStriker={caughtOut}
                   striker={score.currentStrikerID}
                   nonStriker={score.currentNonStrikerID}
+                  halfHandler={halfHandler}
                 />
               )}
 
-              {/* <Selectbat
-                  setView={setView}
-                  battingPlayer={battingPlayer}
-                  setStriker={setStriker}
-                  striker={nonStriker} /> */}
 
               {view === 7 && <Strike />}
+
+              {/* {view === 8 &&
+                 <Choosing 
+                 match={match}
+                 dispatch={dispatch}
+                 setView2={setView}/>
+              } */}
             </>
           ) : (
             <>No Data Found</>

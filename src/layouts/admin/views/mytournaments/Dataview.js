@@ -3,7 +3,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faEdit, faTrashAlt, faCog } from '@fortawesome/free-solid-svg-icons';
 import './Dataview.css';
 import { NavLink } from 'react-router-dom';
-
+import { deleateMyTournament } from '../../../../services/operation/tournament';
 
 const formatDate = (dateStr) => {
   const date = new Date(dateStr);
@@ -18,6 +18,7 @@ const formatDate = (dateStr) => {
 const Dataview = (data) => {
 
 
+
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const dropdownRef = useRef(null);
 
@@ -26,9 +27,9 @@ const Dataview = (data) => {
   };
 
 
-  const handleDeleteClick = () => {
-    // Delete the entire list item by filtering out the item with the specified itemId
-    
+  const handleDeleteClick = (id) => {
+   console.log("Requested to Deleate" , id)
+   deleateMyTournament(id);
   };
 
   const handleClick = useCallback(
@@ -57,11 +58,6 @@ const Dataview = (data) => {
         console.log(data.data._id)
       }
       <ul>
-            {/* <li class="tourliname_18">{data.data.tournamentName}</li>
-            <li class="tourliitem_18">{formatDate(data.data.startDate)}</li>
-            <li class="tourliitem_18">{formatDate(data.data.lastDate)}</li>
-            <li class="tourliitem_18"><VscEdit /> <VscSettingsGear /></li> */}
-
 <React.Fragment key={data.id}>
             <li className="tourliname_18">{data.data.tournamentName}</li>
             <li className="tourliitem_18">{formatDate(data.data.startDate)}</li>
@@ -72,8 +68,7 @@ const Dataview = (data) => {
                 <FontAwesomeIcon icon={faEdit} />
               </span>
               </NavLink>
-              
-              <span className="gap" onClick={() => handleDeleteClick(data.id)}>
+              <span className="gap" onClick={() => handleDeleteClick(data.data._id)}>
                 <FontAwesomeIcon icon={faTrashAlt} />
               </span>
               <span className="gap" onClick={toggleDropdown}>

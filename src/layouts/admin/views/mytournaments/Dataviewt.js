@@ -3,9 +3,12 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEdit, faTrashAlt, faCog } from "@fortawesome/free-solid-svg-icons";
 import "./Dataviewt.css";
 import { NavLink } from "react-router-dom";
-
+import { deleteMyTeam } from "../../../../services/operation/tournament";
 const Dataviewt = ({ data }) => {
-  function handleDeleteClick() {}
+  function handleDeleteClick(id) {
+    console.log(data)
+    deleteMyTeam(id);
+  }
 
   return (
     <div>
@@ -27,7 +30,7 @@ const Dataviewt = ({ data }) => {
                 <FontAwesomeIcon icon={faEdit} />
               </span>
             </NavLink>
-            <span className="gap" onClick={() => handleDeleteClick(data.id)}>
+            <span className="gap" onClick={() => handleDeleteClick(data._id)}>
               <FontAwesomeIcon icon={faTrashAlt} />
             </span>
           </li>

@@ -48,16 +48,51 @@ const Commentry = ({score , match}) => {
             </tr>
           </thead>
           <tbody>
-            {updatedCommentryData.map((player, index) => (
-              <tr key={index}>
-                <td>{player.playerName}</td>
-                <td>{player.runs}</td>
-                <td>{player.balls}</td>
-                <td>{player.sixes}</td>
-                <td>{player.fours}</td>
-                <td>{player.strikeRate}</td>
-              </tr>
-            ))}
+            <tr>
+              <td>{score[score.currentBattingTeam.teamID][
+                score.currentStrikerID
+              ].playerName}</td>
+              <td>{score[score.currentBattingTeam.teamID][
+                score.currentStrikerID
+              ].totalRun}</td>
+              <td>{score[score.currentBattingTeam.teamID][
+                score.currentStrikerID
+              ].totalBallPlayed}</td>
+              <td>{score[score.currentBattingTeam.teamID][
+                score.currentStrikerID
+              ].total4}</td>
+              <td>{score[score.currentBattingTeam.teamID][
+                score.currentStrikerID
+              ].total6}</td>
+              <td>{((score[score.currentBattingTeam.teamID][
+                score.currentStrikerID
+              ].totalRun / score[score.currentBattingTeam.teamID][
+                score.currentStrikerID
+              ].totalBallPlayed)*100).toFixed(0)}</td>
+            </tr>
+            <tr>
+              <td>{score[score.currentBattingTeam.teamID][
+                score.currentNonStrikerID
+              ].playerName}</td>
+              <td>{score[score.currentBattingTeam.teamID][
+                score.currentNonStrikerID
+              ].totalRun}</td>
+              <td>{score[score.currentBattingTeam.teamID][
+                score.currentNonStrikerID
+              ].totalBallPlayed}</td>
+              <td>{score[score.currentBattingTeam.teamID][
+                score.currentNonStrikerID
+              ].total4}</td>
+              <td>{score[score.currentBattingTeam.teamID][
+                score.currentNonStrikerID
+              ].total6}</td>
+
+              <td>{((score[score.currentBattingTeam.teamID][
+                score.currentNonStrikerID
+              ].totalRun / score[score.currentBattingTeam.teamID][
+                score.currentNonStrikerID
+              ].totalBallPlayed)*100).toFixed(0)}</td>
+            </tr>
           </tbody>
         </table>
               <br></br>
@@ -66,14 +101,13 @@ const Commentry = ({score , match}) => {
             <tr>
               <th className="better-column">Bowler</th>
               <th>O</th>
-              <th>M</th>
               <th>R</th>
               <th>W</th>
               <th>Eco</th>
             </tr>
           </thead>
           <tbody>
-            {updatedBowlingData.map((bowler, index) => (
+            {/* {updatedBowlingData.map((bowler, index) => (
               <tr key={index}>
                 <td>{bowler.playerName}</td>
                 <td>{bowler.overs}</td>
@@ -82,7 +116,31 @@ const Commentry = ({score , match}) => {
                 <td>{bowler.wickets}</td>
                 <td>{bowler.economy}</td>
               </tr>
-            ))}
+            ))} */}
+
+<tr>
+              <td>{score[score.currentBowlingTeam.teamID][
+                score.currentBowlerID
+              ].playerName}</td>
+              <td>{score[score.currentBowlingTeam.teamID][
+                score.currentBowlerID
+              ].totalOver}</td>
+              <td>{score[score.currentBowlingTeam.teamID][
+                score.currentBowlerID
+              ].totalRunGiven}</td>
+               <td>{score[score.currentBowlingTeam.teamID][
+                score.currentBowlerID
+              ].totalWicket}</td>
+              {
+                score[score.currentBowlingTeam.teamID][
+                  score.currentBowlerID
+                ].totalOver ===0 ? (<td>0</td>) : (<td>{(score[score.currentBowlingTeam.teamID][
+                  score.currentBowlerID
+                ].totalRunGiven / score[score.currentBowlingTeam.teamID][
+                  score.currentBowlerID
+                ].totalOver).toFixed(0)}</td>)
+              }
+            </tr>
           </tbody>
         </table>
       </div>
