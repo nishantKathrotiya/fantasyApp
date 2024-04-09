@@ -117,7 +117,7 @@ const TeamScore = () => {
             className={selectedButton === "scorecard" ? "visible" : "hidden"}
           >
             <h1>
-              <Scorecard></Scorecard>{" "}
+              <Scorecard score={score}/>{" "}
             </h1>
           </div>
           <div className={selectedButton === "squad" ? "visible" : "hidden"}>
@@ -127,7 +127,7 @@ const TeamScore = () => {
           </div>
           <div className={selectedButton === "Contests" ? "visible" : "hidden"}>
             <h1>
-              <Contests />
+              <Contests match={match}/>
             </h1>
           </div>
             </>

@@ -12,7 +12,7 @@ const Contest = ({ id, name, entryFee, prizePool }) => (
   </div>
 );
 
-const ContestList = ({ contests }) => (
+const ContestList = ({ contests , match }) => (
   <NavLink to={`/user/tournaments/match/teamplayer`} style={{ textDecoration: 'none', color: 'inherit' }}>
     <div className="contest-list">
       <h2>Available Contests</h2>
@@ -29,7 +29,7 @@ const ContestList = ({ contests }) => (
   </NavLink>
 );
 
-const Contests = () => {
+const Contests = ({match}) => {
   const contests = [
     { id: 1, name: "Beginner's Contest", entryFee: 5, prizePool: 100 },
     { id: 2, name: "Intermediate Contest", entryFee: 10, prizePool: 200 },
@@ -38,7 +38,7 @@ const Contests = () => {
 
   return (
     <div className="contests-page">
-      <ContestList contests={contests} />
+      <ContestList contests={contests} match={match}/>
     </div>
   );
 };
