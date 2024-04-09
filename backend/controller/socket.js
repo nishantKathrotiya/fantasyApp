@@ -642,6 +642,42 @@ const setupSocketLogic = (io) => {
 
 
 
+    socket.on("endMatch", async (score) => {
+      try {
+        //first Decide Who won
+        let winnerString;
+        //First Chasing Team able to score Enough
+        if (score.currentRun >= score.inning1.scored + 1) {
+          winnerString = `${score.currentBattingTeam.teamName} won by ${
+            11 - score.currentWicket
+          } Wicket`;
+        } else {
+          winnerString = `${score.currentBowlingTeam.teamName} won by ${
+            score.inning1.scored + 1 - score.currentRun
+          } Run`;
+        }
+        console.log(winnerString);
+        //SetData
+        const updatedMatch = await matchModel.findByIdAndUpdate(
+          score.matchID,
+          {
+            $set: {
+              finalResult: winnerString,
+              stage: 4,
+              status: "completed",
+            },
+          },
+          { new: true }
+        );
+        io.to(score._id).emit("matchComplted", updatedMatch);
+      } catch (err) {
+        console.log(err);
+        io.to(score._id).emit(score);
+      }
+    });
+
+
+
     // Handle user joining room
     socket.on("joinRoom", (userId) => {
       socket.join(userId);

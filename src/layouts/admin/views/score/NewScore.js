@@ -61,7 +61,11 @@ const NewScore = () => {
                   dispatch={dispatch}/>
               )}
               {match.stage == 4 && (
-                <>Match Completed</>
+                <div className="finalResult">
+                    <h1>Match Completed</h1>
+                    <h2>{match.finalResult}</h2>
+                    <buttoun className="start-button" onClick={()=>navigate(-1)}>Go Back</buttoun>
+                </div>
               )}
             </>
           ) : (

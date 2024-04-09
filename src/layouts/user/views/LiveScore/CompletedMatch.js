@@ -7,8 +7,8 @@ const CompletedMatch = ({tournamentID ,item}) => {
                 {item.teamBName}</h2>
                 <span>{item.city}</span>
                 <span> at {item.ground}</span>
-                <p>{item.finalResult}</p>
-                <h6>Completed</h6>
+                <p className='boldTExt'>{item.finalResult}</p>
+                <h6 >Completed</h6>
             </div>
   )
 }

@@ -215,6 +215,9 @@ h5 {
     padding: 15px;
     cursor: pointer;
 }
+.textBlack{
+    color:black;
+}
 
 
 @media (max-width:800px) {

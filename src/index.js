@@ -10,6 +10,7 @@ import { Provider } from "react-redux";
 import rootReducer from "./reducer/reducer";
 import { configureStore } from "@reduxjs/toolkit";
 
+import './inedx.css'
 const store = configureStore({
   //added "rootReducer" into store variable and rootReducer is combination of all reducer which is made in slices;
   reducer: rootReducer,

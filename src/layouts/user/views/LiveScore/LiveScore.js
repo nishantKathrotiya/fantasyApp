@@ -44,7 +44,7 @@ const LiveScore = () => {
                   {item.status === "Upcoming" && (
                     <NotStartedMatch tournamentID={tournamentID} item={item} />
                   )}
-                  {item.status === "Completed" && (
+                  {item.status === "completed" && (
                     <CompletedMatch tournamentID={tournamentID} item={item} />
                   )}
                 </>

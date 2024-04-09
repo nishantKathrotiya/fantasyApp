@@ -23,7 +23,9 @@
   box-sizing: border-box;
   font-family: "Poppins", sans-serif;
 }
-
+.boldTExt{
+  font-weight: 800 !important;
+}
 /* LiveScore.css */
 .live-score-container_32 {
   border: 2px solid #ccc;

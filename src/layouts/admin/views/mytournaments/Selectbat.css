@@ -1,17 +1,20 @@
 .atBatsman-outer-box {
-  width: 80%;
-  margin: 0 auto;
+  width: 90% !important;
   border: 2px solid #ccc;
   padding: 20px;
 }
 
 .atBatsman-inside-box {
   border: 2px solid #ccc;
-  padding: 20px;
+  width: 80%;
+  margin: 0 auto;
 }
 
 .atBatsman-card-row {
-  display: flex; /* Use flexbox */
+  display: flex;
+  flex-wrap: wrap; 
+  gap: 10px;
+  width: 100%;
 }
 
 .atBatsman-card {

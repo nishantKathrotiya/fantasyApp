@@ -16,8 +16,9 @@ import Strike from "./Strike";
 import { MdOutlineSportsCricket, MdSportsCricket, MdWidthWide } from "react-icons/md";
 import { findScore } from "../../../../services/operation/score";
 import { setMatch, setScore } from "../../../../slices/matchScore";
-import "./Score.css";
 import Selectbowl from "./Selectbowl";
+
+import "./Score.css";
 
 const Score = ({ match }) => {
   const dispatch = useDispatch();
@@ -55,6 +56,9 @@ const Score = ({ match }) => {
       dispatch(setMatch(updatedMatch.stage2));
       console.log(updatedMatch)
     })
+    newSocket.on('matchComplted',(updatedMatch)=>{
+      dispatch(setMatch(updatedMatch))
+    })
 
     toast.success("Connected");
   };
@@ -84,8 +88,21 @@ const Score = ({ match }) => {
     };
   }, [socket]);
 
+  const checkTarget = () => {
+    if (score.currentRun >= score.inning1.scored + 1) {
+      return true;
+    } else {
+      return false;
+    }
+  };
+
+  
   const update1Run = () => {
-    console.log("Called");
+    if (score.currentInning == "inning2") {
+      if (checkTarget()) {
+        return toast.warning("Scored Complete");
+      }
+    }
     if (score.currentBall >= 6) {
       return toast.warning("Change Over");
     }
@@ -93,7 +110,11 @@ const Score = ({ match }) => {
   };
 
   const update0Run = () => {
-    console.log("Called");
+    if(score.currentInning=="inning2"){
+      if(checkTarget()){
+        return toast.warning("Scored Complete")
+      }
+     }
     if (score.currentBall >= 6) {
       return toast.warning("Change Over");
     }
@@ -101,7 +122,11 @@ const Score = ({ match }) => {
   };
 
   const update2Run = () => {
-    console.log("Called");
+    if(score.currentInning=="inning2"){
+      if(checkTarget()){
+        return toast.warning("Scored Complete")
+      }
+     }
     if (score.currentBall >= 6) {
       return toast.warning("Change Over");
     }
@@ -109,7 +134,11 @@ const Score = ({ match }) => {
   };
 
   const update3Run = () => {
-    console.log("Called");
+    if(score.currentInning=="inning2"){
+      if(checkTarget()){
+        return toast.warning("Scored Complete")
+      }
+     }
     if (score.currentBall >= 6) {
       return toast.warning("Change Over");
     }
@@ -117,7 +146,11 @@ const Score = ({ match }) => {
   };
 
   const update4Run = () => {
-    console.log("Called");
+    if(score.currentInning=="inning2"){
+      if(checkTarget()){
+        return toast.warning("Scored Complete")
+      }
+     }
     if (score.currentBall >= 6) {
       return toast.warning("Change Over");
     }
@@ -125,7 +158,11 @@ const Score = ({ match }) => {
   };
 
   const update6Run = () => {
-    console.log("Called");
+    if(score.currentInning=="inning2"){
+      if(checkTarget()){
+        return toast.warning("Scored Complete")
+      }
+     }
     if (score.currentBall >= 6) {
       return toast.warning("Change Over");
     }
@@ -133,12 +170,20 @@ const Score = ({ match }) => {
   };
 
   const updateOver = (selectedPlayer) => {
-    console.log("Called");
+    if(score.currentInning=="inning2"){
+      if(checkTarget()){
+        return toast.warning("Scored Complete")
+      }
+     }
     socket.emit("changeOver", { score: score, bowlerID: selectedPlayer });
   };
 
   const wide = () => {
-    console.log("Called");
+    if(score.currentInning=="inning2"){
+      if(checkTarget()){
+        return toast.warning("Scored Complete")
+      }
+     }
     if (score.currentBall >= 6) {
       return toast.warning("Change Over");
     }
@@ -146,11 +191,20 @@ const Score = ({ match }) => {
   };
 
   const noBallHandler = (run)=>{
+    if(score.currentInning=="inning2"){
+      if(checkTarget()){
+        return toast.warning("Scored Complete")
+      }
+     }
     socket.emit('noBall',{score:score , run:run+1});
   }
   const byeHandler = (run)=>{
+    if(score.currentInning=="inning2"){
+      if(checkTarget()){
+        return toast.warning("Scored Complete")
+      }
+     }
     socket.emit('byeball',{score:score , run:run});
-    console.log("Event Emitted")
   }
 
   const undoHandler = ()=>{
@@ -161,6 +215,7 @@ const Score = ({ match }) => {
   }
 
   const caughtOut = (playerID)=>{
+    
     if (score.currentBall >=6 ) {
       return toast.warning("Change The Over");
     }
@@ -183,23 +238,52 @@ const Score = ({ match }) => {
       return toast.warning("Wait For Complet Over or All player Got Out")
     }
   }
+
+  const hadleEndMatch = ()=>{
+    let totalPlayerLength = Object.keys(score[score.currentBattingTeam.teamID]).length;
+      if(checkTarget()  || score.currentWicket === totalPlayerLength-1 || match.noOfOvers===score.currentOver+1){
+        socket.emit('endMatch',score)
+        return toast.warning("Scored Complted")
+      }else{
+        return toast.warning("Scored Remainning")
+      }
+  }
   const halfHandler = ()=>{
     socket.emit("endHalf",(score));
   }
+  const endHandler = ()=>{
+    console.log("End Handler Called")
+  }
+
 
   const noBallPopUpHandler = ()=>{
+    if(score.currentInning=="inning2"){
+      if(checkTarget()){
+        return toast.warning("Scored Complete")
+      }
+     }
     if(score.currentBall>=6){
       return toast.warning("Change Over")
     }
     setView(2)
   }
   const byBallPopUpHandler = ()=>{
+    if(score.currentInning=="inning2"){
+      if(checkTarget()){
+        return toast.warning("Scored Complete")
+      }
+     }
     if(score.currentBall>=6){
       return toast.warning("Change Over")
     }
     setView(3)
   }
   const legByePopUpHandler = ()=>{
+    if(score.currentInning=="inning2"){
+      if(checkTarget()){
+        return toast.warning("Scored Complete")
+      }
+     }
     if(score.currentBall>=6){
       return toast.warning("Change Over")
     }
@@ -208,6 +292,11 @@ const Score = ({ match }) => {
 
 
   const outPopUpHandler = ()=>{
+    if(score.currentInning=="inning2"){
+      if(checkTarget()){
+        return toast.warning("Scored Complete")
+      }
+     }
     if(score.currentBall>=6){
       return toast.warning("Change Over")
     }
@@ -220,16 +309,23 @@ const Score = ({ match }) => {
 
   const handelOver = () => {
   
+    if(score.currentInning=="inning2"){
+      if(checkTarget()){
+        return toast.warning("Scored Complete")
+      }
+     }
+
     //Check The Size of Over Object if it is six then change The Over
     if (
       score.currentBall >= 6 &&
       score.currentOver >= 0 &&
       view === 0 &&
       score.over.length >= 6 &&
-      !(score.currentOver+1 <= match.noOfOvers)
+      !(score.currentOver+1 >= match.noOfOvers)
     ) {
       setView(1);
-    }else if(score.currentOver + 1 <= match.noOfOvers){
+    }else if(score.currentOver + 1 >= match.noOfOvers){
+      console.log(score.currentOver + 1 <= match.noOfOvers)
       toast.warning("All Overs Complted")
     } else {
       toast.warning("Wait For Over to Complete");
@@ -341,6 +437,9 @@ const Score = ({ match }) => {
                           </div>
                         </div>
                       </div>
+                      {
+                        score.currentInning=="inning2"&& (<h4 className="textBlack">Target : {score.inning1.scored +1}</h4>)
+                      } 
                     </div>
 
                     <div className="temp2Score">
@@ -398,7 +497,11 @@ const Score = ({ match }) => {
                   </div>
                   <div className="atScoreBtnContainer">
                     <button onClick={handelOver}>End Over</button>
-                    <button onClick={handleFirstHalf}>End this Half</button>
+                    {
+                      score.currentInning=="inning1" ? 
+                      (<button onClick={handleFirstHalf}>End this Half</button>) :  
+                      (<button onClick={hadleEndMatch}>End Match</button>)
+                    }
                   </div>
                 </div>
               )}
@@ -453,7 +556,7 @@ const Score = ({ match }) => {
                   setStriker={caughtOut}
                   striker={score.currentStrikerID}
                   nonStriker={score.currentNonStrikerID}
-                  halfHandler={halfHandler}
+                  halfHandler={score.currentInning=="inning1" ? halfHandler : endHandler}
                 />
               )}
 
