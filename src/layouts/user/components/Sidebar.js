@@ -11,6 +11,7 @@ function Sidebar({toggleHandler}) {
 
     {icon: 'cog-outline', text: 'My Contest', path:'/user/mycontest'},
     {icon: 'cog-outline', text: 'Tournaments', path:'/user/tournaments'},
+    {icon: 'cog-outline', text: 'My Profile', path:'/user/userid'},
 
   ];
   const handleLinkItemClick = (index) => {

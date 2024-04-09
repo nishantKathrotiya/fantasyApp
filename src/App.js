@@ -36,7 +36,7 @@ import Playingsquad from "./layouts/admin/views/mytournaments/Playingsquad";
 import Edit from "./layouts/admin/views/mytournaments/Edit";
 import Teamb from "./layouts/admin/views/mytournaments/Teamb";
 import TeamPlayer from "./layouts/user/views/Tournaments/TeamPlayers/TeamPlayer";
-
+import Profile from "./layouts/user/views/Profile/Profile";
 
 import Startbutton from "./layouts/admin/views/mytournaments/Startbutton";
 import Toss from "./layouts/admin/views/mytournaments/Toss";
@@ -132,6 +132,8 @@ function App() {
                                           <Route path="/user/:matchID/match/:scoreID" element={<TeamScore />} />
                                           <Route path="/user/*" element={<>404 Page Not Found</>} />
                                           <Route path="/user/tournaments/match/teamplayer" element={<TeamPlayer />} />
+                                          <Route path="/user/:userId" element={<Profile name="John Doe"
+        bio="Lorem ipsum dolor sit amet, consectetur adipiscing elit."/>} />
                                       </Route>
                                   )
       }
