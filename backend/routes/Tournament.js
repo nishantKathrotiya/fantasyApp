@@ -25,7 +25,7 @@ router.get("/myteams",isLoggedin,isAdmin,getMyTeams);
 router.post("/addplayer",isLoggedin,isAdmin, addPlayer );
 router.get("/findmyplayer",isLoggedin,isAdmin,findPlayer);
 router.post("/addmatch",isLoggedin,isAdmin,addMatch);
-router.get("/findmatch" , isLoggedin , isAdmin , findMyMatch);
+router.get("/findmatch" , isLoggedin  , findMyMatch);
 router.get("/getallmatches",getAllMatches);    
 router.get("/getmymatches",getMyMatches);
 router.get("/findtotalplayer" , findTotalPLayer);
@@ -33,7 +33,6 @@ router.post("/addplaying11",isLoggedin,isAdmin , addPlaying);
 
 router.delete("/delete/tournament", deleteTournaments);
 router.delete("/delete/team", deleteTeam);
-
 
 
 

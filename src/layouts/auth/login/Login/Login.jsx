@@ -27,7 +27,7 @@ const Login = () => {
       <div className='loginContainer_22'>
         <div className='LoginformCenter_22'>
           <h1>Login</h1>
-          <form onSubmit={handleOnSubmit} className='formAtLogin_22'>
+          <form onSubmit={handleOnSubmit} className='formAtLogin_22 from_22_center'>
             <div className='loginInnerContainer_22'>
               <div className='inputFieldAtlogin_22'>
                 <p>Email Address : *</p>

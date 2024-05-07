@@ -6,12 +6,9 @@ function Sidebar({toggleHandler}) {
   const [selectedIndex, setSelectedIndex] = useState(0);
 
   const linkItems = [
-    { icon: 'home-outline', text: 'Home' },
-    { icon: 'cube-outline', text: 'Live Score', path:'/user/livescore' },
-
-    {icon: 'cog-outline', text: 'My Contest', path:'/user/mycontest'},
+    { icon: 'home-outline', text: 'Home', path:'/user' },
+    {icon: 'cog-outline', text: 'Contest', path:'/user/mycontest'},
     {icon: 'cog-outline', text: 'Tournaments', path:'/user/tournaments'},
-    {icon: 'cog-outline', text: 'My Profile', path:'/user/userid'},
 
   ];
   const handleLinkItemClick = (index) => {
@@ -39,7 +36,6 @@ function Sidebar({toggleHandler}) {
             onClick={() => handleLinkItemClick(index)}
           >
             <NavLink to={item.path} className="link">
-              
               <span >
                 {item.text}
               </span>

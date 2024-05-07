@@ -1,4 +1,6 @@
 const matchModel = require("../model/match");
+const tournamentModel = require("../model/tournament")
+const contestModel = require("../model/contest")
 const moment = require("moment-timezone");
 
 const addMatch = async (req, res) => {
@@ -41,6 +43,8 @@ const addMatch = async (req, res) => {
     // Set the timezone to Indian Standard Time (IST)
     const newTime = moment.tz(dateTimeString, "Asia/Kolkata");
 
+    const tour = await tournamentModel.findById(tournamentID);
+
     const response = await matchModel.create({
       teamAName: teamAName,
       teamBName: teamBName,
@@ -51,16 +55,51 @@ const addMatch = async (req, res) => {
       city: city,
       ground: ground,
       tournamentID: tournamentID,
+      tournamentName:tour.tournamentName,
       matchTime: newTime.toDate(), // Convert moment object to JavaScript Date object
       createdByEmail: req.user.email,
       createdByID: req.user._id,
     });
   
+
+    //Add Contest
+
+
+    const sampleData = [
+      {
+        matchID: response._id,
+        tournamentID: tournamentID,
+        price: 10,
+        winningAmount:25,
+        totalSpot: 3,
+        spotLeft:3,
+      },
+      {
+        matchID: response._id,
+        tournamentID: tournamentID,
+        price: 20,
+        winningAmount:30,
+        totalSpot: 2,
+        spotLeft:2,
+      },
+      {
+        matchID: response._id,
+        tournamentID: tournamentID,
+        price: 30,
+        winningAmount:120,
+        totalSpot: 5,
+        spotLeft:5,
+      },
+    ];
+    
+      await contestModel.insertMany(sampleData);
+
     return res.json({
       success: true,
       msg: "Match Registered",
     });
   } catch (error) {
+    console.log(error)
     return res.json({
       success: false,
       msg: "Match Not Registered",

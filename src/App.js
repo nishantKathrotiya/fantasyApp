@@ -20,10 +20,14 @@ import EmailVerify from "./layouts/auth/signup/EmailVerify";
 import LiveScore from "./layouts/user/views/LiveScore/LiveScore";
 import TeamScore from "./layouts/user/views/TeamScore/TeamScore";
 import ListTournament from "./layouts/user/views/Tournaments/ListTournament";
-
+import MyContest from "./layouts/user/views/contests/MyContest";
 import HomeLayout from './layouts/auth/index';
+import ContestList from "./layouts/user/views/contests/contestList/ContestList";
+import CreateTeam from "./layouts/user/views/contests/createTeam/CreateTeam";
+
 import Mytournaments from "./layouts/admin/views/mytournaments/Mytournaments";
 import Addtournaments from "./layouts/admin/views/mytournaments/Addtournaments";
+import Edittournaments from "./layouts/admin/views/mytournaments/Edittournaments";
 import Teams from "./layouts/admin/views/mytournaments/Teams"
 import TeamPlayers from "./layouts/admin/views/mytournaments/TeamPlayers";
 import Addteam from "./layouts/admin/views/mytournaments/Addteam";
@@ -34,8 +38,7 @@ import Choose from "./layouts/admin/views/mytournaments/Choose";
 import Matchform from "./layouts/admin/views/mytournaments/Matchform";
 import Playingsquad from "./layouts/admin/views/mytournaments/Playingsquad";
 import Edit from "./layouts/admin/views/mytournaments/Edit";
-import Teamb from "./layouts/admin/views/mytournaments/Teamb";
-import TeamPlayer from "./layouts/user/views/Tournaments/TeamPlayers/TeamPlayer";
+import Teamb from "./layouts/admin/views/mytournaments/Teamb"; 
 import Profile from "./layouts/user/views/Profile/Profile";
 
 import Startbutton from "./layouts/admin/views/mytournaments/Startbutton";
@@ -71,6 +74,7 @@ function App() {
           <Route path="/login" element={<OpenRoute><Login /></OpenRoute>} />
           <Route path="/signup" element={<OpenRoute><Signup /></OpenRoute>} />
           <Route path="/verify-email" element={<OpenRoute> <EmailVerify /></OpenRoute>} />
+          <Route path="/livescore" element={<>sazxc</>}></Route>
         </Route>
         
     {/* This is For Admin ONly  */}
@@ -87,10 +91,10 @@ function App() {
 
 { user?.role === "admin" && (
                                 <Route path='/admin' element={<PrivateRoute><Admin /></PrivateRoute>}>
-                                  <Route path="/admin/default" element={<>This is Admin Default</>} />
+                                  <Route path="/admin" element={<Profile/>} />
                                   <Route path="/admin/mytournaments" element={<Mytournaments />} />
-                                  <Route path="/admin/livescore" element={<LiveScore />} />
                                   <Route path="/admin/mytournamnets/addtournaments" element={<Addtournaments />} />
+                                  <Route path="/admin/:tournamentID/edit" element={<Edittournaments />} />
                                   <Route path="/admin/:tournamentID/teams" element={<Teams />}/>
                                   <Route path="/admin/:tournamentID/addteam" element={<Addteam />}/>
                                   <Route path="/admin/:tournamentID/team/:teamID/addplayer" element={<Addplayer />}/>
@@ -126,14 +130,17 @@ function App() {
 
       { user?.role === "user" && (
                                       <Route path='/user' element={<User />}>
+                                          <Route path="/user" element={<Profile/>} />
                                           <Route path="/user/default" element={<>This is User Default</>} />
                                           <Route path="/user/tournaments" element={<ListTournament />} />
                                           <Route path={`/user/tournament/:tournamentID/match`} element={<LiveScore/>} />
                                           <Route path="/user/:matchID/match/:scoreID" element={<TeamScore />} />
+                                          <Route path="/user/tournaments/match/teamplayer" element={<CreateTeam />} />
+                                          <Route path="/user/mycontest" element={<MyContest />} />
+                                          <Route path="/user/:matchID/:teamID/contestlist" element={<ContestList />} />
+                                          <Route path="/user/contest/:matchID/createTeam" element={<CreateTeam/>} />
+                                          <Route path="/user/:matchID/:contestID/joined" element={<>Joined Contest and its player</>} />
                                           <Route path="/user/*" element={<>404 Page Not Found</>} />
-                                          <Route path="/user/tournaments/match/teamplayer" element={<TeamPlayer />} />
-                                          <Route path="/user/:userId" element={<Profile name="John Doe"
-        bio="Lorem ipsum dolor sit amet, consectetur adipiscing elit."/>} />
                                       </Route>
                                   )
       }

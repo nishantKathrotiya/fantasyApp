@@ -85,10 +85,11 @@ body {
   transform: translateX(0px);
 }
 
-.link-item.active a {
+.link-item.active span{
   color: var(--light-text-clr);
   background-color: var(--primary-clr);
 }
+
 
 .link-item ion-icon {
   min-width: 20px;

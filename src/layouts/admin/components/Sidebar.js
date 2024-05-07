@@ -5,7 +5,7 @@ function Sidebar({ toggleHandler }) {
   const [selectedIndex, setSelectedIndex] = useState(0);
 
   const linkItems = [
-    { icon: "home-outline", text: "Home" },
+    { icon: "home-outline", text: "Home", path: "/admin" },
     {
       icon: "cog-outline",
       text: "My Tournamentes",

@@ -65,6 +65,10 @@ const matchSchema = new mongoose.Schema({
     require: true,
     ref: "tournament",
   },
+  tournamentName: {
+    type: String,
+    require: true,
+  },
   matchTime: {
     type: Date,
     require: true,

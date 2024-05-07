@@ -168,7 +168,7 @@ export function findMyTeamDisptach(tournamentID) {
   };
 }
 
-export async function registerMatch(teamAID , teamBID,teamAName,teamBName,noOfOvers, oversPerBowler, city,ground,date,time,tournamentID , navigate){
+export async function registerMatch(teamAID , teamBID,teamAName,teamBName,noOfOvers, oversPerBowler, city,ground,date,time,tournamentID ,navigate){
   try{
     
     const response = await apiConnector(
@@ -187,6 +187,7 @@ export async function registerMatch(teamAID , teamBID,teamAName,teamBName,noOfOv
       navigate(-2)
     }
   }catch(error){
+    console.log(error)
     toast.error("Match Not Created")
   }
 }
@@ -293,6 +294,49 @@ export  function findMyMatch(matchID ) {
     dispatch(setLoadingAtMatch(false))
   };
 } 
+
+
+// ********************************************************************************************************
+//                                      Match Function                                             *
+// ********************************************************************************************************
+
+
+export  async function findAllMatch(setMatch , setLoading ) {
+ 
+    setLoading(true);
+    const toastId = toast.loading("Loading");
+    try {
+      const response = await apiConnector(
+        "GET",
+        `http://localhost:4000/admin/tournament/getallmatches`,
+      );
+      if (!response.data.success) {
+        throw new Error(response.data.msg);
+      }
+      if (response.data.success) {
+        console.log(response.data.data);
+        await setMatch(response.data.data);
+        toast.success("Detail Found");
+      }
+    } catch (error) {
+      console.log(error);
+      toast.error("Couldn't Find MAtch");
+    }
+    toast.dismiss(toastId);
+    setLoading(false)
+  };
+
+
+
+
+// ********************************************************************************************************
+//                                      Deleate Function                                             *
+// ********************************************************************************************************
+
+
+
+
+
 
 export  async function deleateMyTournament(id ) {
 

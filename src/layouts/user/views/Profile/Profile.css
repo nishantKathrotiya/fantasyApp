@@ -1,21 +1,32 @@
-
+.centerDivs_22{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 70vh;
+}
 .form_main {
-    width: 95%;
+    width: 70%;
+    height: 56%;
+    margin-top: 15px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background-color: rgb(255, 255, 255);
+    background-color:#f7f7f7;
     padding: 30px;
-    border-radius: 30px;
+    border: 1px solid #dadada;
+    border-radius: 10px;
     box-shadow: 0px 0px 40px rgba(0, 0, 0, 0.062);
   }
   
   .heading {
-    font-size: 2.5em;
+    font-size: 2em;
     color: #2e2e2e;
     font-weight: 700;
     margin: 15px 0 30px 0;
+  }
+  .widthAdjuster{
+    width: 50%;
   }
   
   .inputContainer {
@@ -23,19 +34,22 @@
     position: relative;
     display: flex;
     align-items: center;
+    justify-content: space-between;
   }
-  .inputContainer h4{
-    margin-right: 20px;
-    color: #2e2e2e;
-  }
+    .inputContainer h4{
+      margin-right: 20px;
+      color: #2e2e2e;
+    }
 
   .inputField {
-    width: 25%;
+    width: 50%;
     height: 40px;
     background-color: transparent;
     border: none;
+    border: 0.5px solid #dadada;
+    box-shadow: 3px 3px 5px rgba(0, 0, 0, 0.062);
+    border-radius: 5px;
     border-bottom: 2px solid rgb(173, 173, 173);
-    border-radius: 30px;
     margin: 10px 5px;
     color: black;
     font-size: 0.8em;
@@ -45,12 +59,12 @@
   }
 
   .inputField1 {
-    width: 100%;
+    width: 30%;
     height: 40px;
     background-color: transparent;
-    border: none;
+    border: 0.5px solid #dadada;
+    box-shadow: 3px 3px 5px rgba(0, 0, 0, 0.062);
     border-bottom: 2px solid rgb(173, 173, 173);
-    border-radius: 30px;
     margin: 10px 5px;
     color: black;
     font-size: 0.8em;
@@ -66,7 +80,7 @@
   
   .inputField::placeholder {
     color: rgb(80, 80, 80);
-    font-size: 1em;
+    font-size: 0.8em;
     font-weight: 500;
   }
 
@@ -77,16 +91,16 @@
   
   .inputField1::placeholder {
     color: rgb(80, 80, 80);
-    font-size: 1em;
+    font-size: 0.8em;
     font-weight: 500;
   }
   
   #button {
     position: relative;
     width: 20%;
+    height: 40px !important;
     border: 2px solid #8000ff;
     background-color: #8000ff;
-    height: 40px;
     color: white;
     font-size: 0.8em;
     font-weight: 500;
@@ -116,4 +130,22 @@
     transition-duration: 0.5s;
   }
   
+  @media (max-width:760px) {
+    .widthAdjuster{
+      width: 80%;
+    }
+    .inputField{
+      width: 100%;
+    }
+    .inputField1{
+      width: 100%;
+    }
+    .inputContainer{
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    #button{
+      min-width: 80px;
+    }
+  }
  
