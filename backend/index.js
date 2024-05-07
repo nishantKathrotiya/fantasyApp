@@ -19,6 +19,7 @@ const tournamentRoutes = require("./routes/Tournament");
 const publicRoutes = require("./routes/Public");
 const  scoreRoutes  = require("./routes/Score");
 const contestRoutes = require("./routes/contest");
+const editRoutes = require("./routes/Edit")
 const {setupSocketLogic} = require("./controller/socket");
 
 
@@ -51,7 +52,7 @@ app.use("/admin/tournament", tournamentRoutes);
 app.use("/public",publicRoutes);
 app.use("/admin/score",scoreRoutes);
 app.use("/admin/contest",contestRoutes);
-
+app.use("/edit",editRoutes)
 setupSocketLogic(io);
 
 app.get("/", (req, res) => {
